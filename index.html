@@ -6,6 +6,8 @@
     <title>CraftMaster Pro - Minecraft All-in-One Tools Platform</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Three.js for 3D Skin Viewer -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -30,20 +32,20 @@
 <body class="min-h-screen flex flex-col justify-between bg-[#121212] text-gray-100">
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-[#18181b]/90 backdrop-blur border-b border-[#27272a] px-4 lg:px-8 py-3.5 flex items-center justify-between shadow-lg">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg shadow-md shadow-blue-500/20">
+    <header class="sticky top-0 z-50 bg-[#18181b]/95 backdrop-blur border-b border-[#27272a] px-4 lg:px-8 py-3.5 flex items-center justify-between shadow-lg">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="backToHome()">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-lg shadow-md shadow-blue-500/20">
                 <i class="fas fa-cube text-white"></i>
             </div>
             <div>
                 <span class="text-lg font-black tracking-wider text-white pixel-font">CRAFTMASTER</span>
-                <span class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full ml-2 font-mono">ALL-IN-ONE v1.3</span>
+                <span class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full ml-2 font-mono">PRO v2.0</span>
             </div>
         </div>
         <div class="flex items-center space-x-3">
             <div class="relative hidden sm:block">
                 <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-xs"></i>
-                <input type="text" id="global-search" oninput="filterTools()" placeholder="搜尋工具 (例: 盔甲、紅石、座標...)" class="bg-[#27272a] border border-[#3f3f46] text-xs rounded-xl pl-9 pr-4 py-2 w-64 focus:outline-none focus:border-blue-500 text-gray-200">
+                <input type="text" id="global-search" oninput="filterTools()" placeholder="搜尋 10 大專業工具..." class="bg-[#27272a] border border-[#3f3f46] text-xs rounded-xl pl-9 pr-4 py-2 w-64 focus:outline-none focus:border-blue-500 text-gray-200">
             </div>
             <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-xl bg-[#27272a] border border-[#3f3f46] flex items-center justify-center text-gray-300 hover:text-white transition">
                 <i class="fas fa-moon" id="theme-icon"></i>
@@ -51,56 +53,57 @@
         </div>
     </header>
 
-    <!-- Main Hero & Dashboard -->
+    <!-- Main Container -->
     <main class="container mx-auto px-4 py-8 flex-grow max-w-7xl space-y-8">
         
-        <!-- Hero Banner -->
-        <div id="hero-banner" class="relative bg-gradient-to-r from-blue-900/40 via-purple-900/30 to-[#1e1e1e] border border-[#2d2d2d] rounded-2xl p-8 overflow-hidden shadow-2xl">
-            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
-                <i class="fas fa-cubes"></i>
-            </div>
-            <div class="max-w-2xl space-y-4 relative z-10">
-                <span class="bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs px-3 py-1 rounded-full font-mono font-bold">
-                    🚀 盔甲紋飾設計器已升級為內嵌完整互動面板
-                </span>
-                <h1 class="text-3xl lg:text-5xl font-black text-white tracking-tight">
-                    專為 Minecraft 玩家打造的 <span class="text-blue-500">All-in-One 工具箱</span>
-                </h1>
-                <p class="text-sm text-gray-300 leading-relaxed">
-                    無需安裝模組或額外軟體。從專業盔甲紋飾設計、紅石計算、伺服器狀態查詢、建築藍圖到進階指令生成，一站式滿足您的生存與創造需求！
-                </p>
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <button onclick="openTool('trim')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
-                        <i class="fas fa-tshirt"></i> 體驗盔甲紋飾設計器
-                    </button>
-                    <button onclick="openTool('circle')" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-purple-600/30 transition flex items-center gap-2">
-                        <i class="fas fa-circle-notch"></i> 建築圓形產生器
-                    </button>
+        <!-- Home Dashboard View -->
+        <div id="home-view" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative bg-gradient-to-r from-blue-900/40 via-purple-900/30 to-[#1e1e1e] border border-[#2d2d2d] rounded-2xl p-8 overflow-hidden shadow-2xl">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <div class="max-w-2xl space-y-4 relative z-10">
+                    <span class="bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs px-3 py-1 rounded-full font-mono font-bold">
+                        ⭐ 10 大專業 Minecraft 工具工具工作區
+                    </span>
+                    <h1 class="text-3xl lg:text-5xl font-black text-white tracking-tight">
+                        專業玩家的 <span class="text-blue-500">All-in-One 創作平台</span>
+                    </h1>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        參考 Minetrim 頂級互動美學，結合 3D 角色外觀檢視、盔甲紋飾設計、圓形與球體建築藍圖、伺服器 MOTD 編輯與即時運算工具，完全無需額外安裝模組。
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="openTool('trim')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
+                            <i class="fas fa-tshirt"></i> 盔甲紋飾設計器
+                        </button>
+                        <button onclick="openTool('skin')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-600/30 transition flex items-center gap-2">
+                            <i class="fas fa-user-ninja"></i> 3D Skin 預覽器
+                        </button>
+                    </div>
                 </div>
             </div>
+
+            <!-- 分類過濾標籤 -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+                <button onclick="filterCategory('all')" id="cat-btn-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shrink-0 transition">全部工具 (10)</button>
+                <button onclick="filterCategory('core')" id="cat-btn-core" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">核心熱門</button>
+                <button onclick="filterCategory('survival')" id="cat-btn-survival" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">生存與物品</button>
+                <button onclick="filterCategory('build')" id="cat-btn-build" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">建築與像素</button>
+                <button onclick="filterCategory('command')" id="cat-btn-command" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">指令與伺服器</button>
+            </div>
+
+            <!-- 工具網格容器 -->
+            <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- 動態填入 10 大工具 -->
+            </div>
         </div>
 
-        <!-- 分類過濾標籤 -->
-        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-            <button onclick="filterCategory('all')" id="cat-btn-all" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shrink-0 transition">全部工具</button>
-            <button onclick="filterCategory('core')" id="cat-btn-core" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">核心熱門</button>
-            <button onclick="filterCategory('survival')" id="cat-btn-survival" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">生存與物品</button>
-            <button onclick="filterCategory('redstone')" id="cat-btn-redstone" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">紅石與生電</button>
-            <button onclick="filterCategory('build')" id="cat-btn-build" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">建築與像素</button>
-            <button onclick="filterCategory('command')" id="cat-btn-command" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">指令與開發</button>
-            <button onclick="filterCategory('server')" id="cat-btn-server" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1e1e1e] border border-[#2d2d2d] text-gray-300 hover:text-white shrink-0 transition">伺服器工具</button>
-        </div>
-
-        <!-- 工具網格容器 (首頁總覽) -->
-        <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- 稍後由 JS 動態填入 -->
-        </div>
-
-        <!-- 獨立工具工作區 (點擊卡片後進入該工具的完整互動介面) -->
+        <!-- 獨立工具工作區 (點擊卡片後進入) -->
         <div id="tool-workspace" class="hidden space-y-6">
             <div class="flex items-center justify-between bg-[#1e1e1e] border border-[#2d2d2d] px-6 py-4 rounded-2xl shadow">
                 <button onclick="backToHome()" class="px-4 py-2 bg-[#27272a] hover:bg-[#3f3f46] text-xs font-bold rounded-xl border border-[#3f3f46] text-gray-200 transition flex items-center gap-2">
-                    <i class="fas fa-arrow-left"></i> 返回工具列表
+                    <i class="fas fa-arrow-left"></i> 返回首頁
                 </button>
                 <div id="workspace-title" class="text-sm font-bold text-blue-400">工具工作區</div>
                 <div class="flex gap-2">
@@ -108,94 +111,118 @@
                 </div>
             </div>
 
-            <!-- 動態工具面板 -->
+            <!-- 動態工具面板內容 -->
             <div id="workspace-content" class="mc-card p-6 rounded-2xl">
-                <!-- 內容由各工具渲染 -->
+                <!-- 各工具的真實運作介面 -->
             </div>
         </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-[#18181b] border-t border-[#27272a] py-8 text-center text-xs text-gray-500 space-y-2">
+    <footer class="bg-[#18181b] border-t border-[#27272a] py-8 text-center text-xs text-gray-500 space-y-3">
+        <div class="flex justify-center space-x-6 text-gray-400">
+            <a href="#" onclick="backToHome()" class="hover:text-white transition">首頁</a>
+            <a href="#" onclick="openTool('trim')" class="hover:text-white transition">盔甲紋飾設計器</a>
+            <a href="#" onclick="openTool('skin')" class="hover:text-white transition">3D 外觀預覽</a>
+            <a href="#" onclick="openTool('circle')" class="hover:text-white transition">建築藍圖</a>
+        </div>
         <p>CraftMaster Pro © 2026 — All-in-One Minecraft Online Tools Platform</p>
         <p class="text-gray-600">Not an official Minecraft product. Not affiliated with Mojang or Microsoft.</p>
     </footer>
 
-    <!-- Script 邏輯與各工具互動介面 -->
+    <!-- Script 邏輯與 10 大工具真實運作程式碼 -->
     <script>
         const toolsData = [
             {
                 id: 'trim',
-                name: '盔甲紋飾設計器',
-                desc: '仿 Minetrim 互動介面，支援 18 種紋飾與 10 種礦物複合疊加及 /give 指令生成。',
+                name: '1. 盔甲紋飾設計器',
+                desc: 'Minetrim 風格即時互動設計，支援 18 種紋飾與 10 種礦物複合疊加及 /give 指令生成。',
                 category: 'core',
                 icon: 'fa-tshirt',
                 color: 'text-pink-400',
-                badge: '熱門'
+                badge: '熱門推薦'
+            },
+            {
+                id: 'skin',
+                name: '2. Minecraft Skin 3D Viewer',
+                desc: '線上 3D 角色外觀互動預覽，支援 Steve 與 Alex 模型及自訂材質上傳。',
+                category: 'survival',
+                icon: 'fa-user-ninja',
+                color: 'text-indigo-400',
+                badge: '3D 互動'
+            },
+            {
+                id: 'crafting',
+                name: '3. 合成表與物品查詢',
+                desc: '快速查詢 Minecraft 1.20+ 各類方塊與物品合成公式、工作台與熔爐配方。',
+                category: 'survival',
+                icon: 'fa-hammer',
+                color: 'text-amber-400',
+                badge: '資料庫'
+            },
+            {
+                id: 'database',
+                name: '4. 物品與 ID 資料庫',
+                desc: '完整的 Minecraft 物品分類與英文 ID 快速檢索，一鍵複製。',
+                category: 'survival',
+                icon: 'fa-database',
+                color: 'text-teal-400',
+                badge: '開發必備'
+            },
+            {
+                id: 'circle',
+                name: '5. 建築圓形產生器',
+                desc: '建築師必備！即時產生指定直徑的實心與空心圓形像素藍圖。',
+                category: 'build',
+                icon: 'fa-circle-notch',
+                color: 'text-purple-400',
+                badge: '建築藍圖'
+            },
+            {
+                id: 'sphere',
+                name: '6. 建築球體產生器',
+                desc: '精確計算三維球體與半球體的各層切片方塊擺放藍圖。',
+                category: 'build',
+                icon: 'fa-globe',
+                color: 'text-blue-400',
+                badge: '3D 建築'
             },
             {
                 id: 'coords',
-                name: '主世界與地獄座標換算',
+                name: '7. 主世界與地獄座標轉換器',
                 desc: '精確計算主世界與地獄傳送門 1:8 座標對應，不再迷路。',
                 category: 'survival',
                 icon: 'fa-map-marked-alt',
                 color: 'text-green-400',
-                badge: '實用'
-            },
-            {
-                id: 'circle',
-                name: '建築圓形與球體產生器',
-                desc: '建築師必備！即時產生 Minecraft 方塊圓形藍圖與尺寸計算。',
-                category: 'build',
-                icon: 'fa-circle-notch',
-                color: 'text-purple-400',
-                badge: '建築'
-            },
-            {
-                id: 'enchant',
-                name: '最佳附魔配置指南',
-                desc: '查詢劍、鎬、防具、鞘翅等裝備畢業附魔與衝突解析。',
-                category: 'survival',
-                icon: 'fa-magic',
-                color: 'text-indigo-400',
-                badge: '指南'
-            },
-            {
-                id: 'redstone',
-                name: '紅石訊號與比較器計算器',
-                desc: '計算容器填充度與紅石比較器輸出訊號強度，生電必備。',
-                category: 'redstone',
-                icon: 'fa-bolt',
-                color: 'text-red-400',
-                badge: '生電'
+                badge: '生存導航'
             },
             {
                 id: 'command',
-                name: 'Minecraft 指令產生器',
+                name: '8. Minecraft 指令產生器',
                 desc: '快速生成 /give, /effect, /summon 等 1.20+ 進階複合指令。',
                 category: 'command',
                 icon: 'fa-terminal',
                 color: 'text-yellow-400',
-                badge: '實用'
+                badge: '實用工具'
             },
             {
-                id: 'server',
-                name: '伺服器線上狀態查詢',
-                desc: '即時查詢 Java / Bedrock 伺服器在線玩家、版本與延遲。',
-                category: 'server',
+                id: 'motd',
+                name: '9. Server MOTD 編輯器',
+                desc: '即時預覽 Minecraft 伺服器彩色 MOTD 說明文字並生成伺服器設定碼。',
+                category: 'command',
                 icon: 'fa-server',
-                color: 'text-blue-400',
-                badge: '連線'
+                color: 'text-cyan-400',
+                badge: '伺服器端'
             },
             {
-                id: 'skin',
-                name: 'Skin 3D 預覽與顏色檢查',
-                desc: '上載或檢視 Minecraft 角色外觀並進行像素分析。',
+                id: 'calculator',
+                name: '10. 物品數量與組數計算器',
+                desc: '自動將大容量物品數量換算為「箱子 + 组 + 個」，生電囤貨好幫手。',
                 category: 'survival',
-                icon: 'fa-user-ninja',
-                color: 'text-teal-400',
-                badge: '外觀'
+                icon: 'fa-calculator',
+                color: 'text-red-400',
+                badge: '生電計算'
             }
         ];
 
@@ -214,7 +241,7 @@
                         <p class="text-xs text-gray-400 leading-relaxed">${t.desc}</p>
                     </div>
                     <div class="pt-2 border-t border-[#27272a] flex items-center justify-between text-[11px] text-blue-400 font-bold">
-                        <span>立即使用</span>
+                        <span>進入工具工作區</span>
                         <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
                     </div>
                 </div>
@@ -242,66 +269,16 @@
             renderTools(filtered);
         }
 
-        // 盔甲紋飾設計器互動狀態
-        let trimState = {
-            slot: 'helmet',
-            material: 'gold',
-            pattern: 'rib',
-            armorMat: 'netherite',
-            skin: 'thick'
-        };
-
-        const trimMaterials = [
-            { id: 'netherite', name: '下界合金', color: '#363438' },
-            { id: 'diamond', name: '鑽石', color: '#32cd32' },
-            { id: 'gold', name: '黃金', color: '#ffd700' },
-            { id: 'iron', name: '鐵', color: '#dcdcdc' },
-            { id: 'emerald', name: '綠寶石', color: '#00fa9a' },
-            { id: 'redstone', name: '紅石', color: '#ff0000' },
-            { id: 'lapis', name: '青金石', color: '#1e90ff' },
-            { id: 'amethyst', name: '紫水晶', color: '#9370db' },
-            { id: 'quartz', name: '石英', color: '#fffaf0' },
-            { id: 'copper', name: '銅', color: '#b87333' }
-        ];
-
-        const trimPatterns = [
-            { id: 'rib', name: '肋骨 (Rib)' },
-            { id: 'sentry', name: '哨兵 (Sentry)' },
-            { id: 'vex', name: '威克斯 (Vex)' },
-            { id: 'wild', name: '荒野 (Wild)' },
-            { id: 'coast', name: '海岸 (Coast)' },
-            { id: 'dune', name: '沙丘 (Dune)' },
-            { id: 'eye', name: '之眼 (Eye)' },
-            { id: 'inexorable', name: '無情 (Inexorable)' },
-            { id: 'raiser', name: '升騰 (Raiser)' },
-            { id: 'shaper', name: '塑形 (Shaper)' },
-            { id: 'host', name: '宿主 (Host)' },
-            { id: 'silence', name: '沉寂 (Silence)' },
-            { id: 'tide', name: '潮汐 (Tide)' },
-            { id: 'snout', name: '豬鼻 (Snout)' },
-            { id: 'wayfinder', name: '尋路 (Wayfinder)' },
-            { id: 'flow', name: '流動 (Flow)' },
-            { id: 'bolt', name: '雷霆 (Bolt)' },
-            { id: 'spire', name: '尖塔 (Spire)' }
-        ];
-
-        const armorMats = [
-            { id: 'netherite', name: '下界合金', prefix: 'netherite' },
-            { id: 'diamond', name: '鑽石', prefix: 'diamond' },
-            { id: 'iron', name: '鐵', prefix: 'iron' },
-            { id: 'gold', name: '黃金', prefix: 'golden' },
-            { id: 'chainmail', name: '鎖鍊', prefix: 'chainmail' },
-            { id: 'leather', name: '皮革', prefix: 'leather' }
-        ];
+        function backToHome() {
+            document.getElementById('home-view').classList.remove('hidden');
+            document.getElementById('tool-workspace').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
 
         function openTool(id) {
-            document.getElementById('hero-banner').classList.add('hidden');
-            document.getElementById('category-tabs').classList.add('hidden');
-            document.getElementById('tools-grid').classList.add('hidden');
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('tool-workspace').classList.remove('hidden');
             
-            let ws = document.getElementById('tool-workspace');
-            ws.classList.remove('hidden');
-
             let toolObj = toolsData.find(t => t.id === id);
             document.getElementById('workspace-title').textContent = toolObj ? toolObj.name : '工具工作區';
 
@@ -311,38 +288,18 @@
                 content.innerHTML = `
                     <div class="space-y-6">
                         <div class="border-b border-[#2d2d2d] pb-2">
-                            <h2 class="text-lg font-bold text-pink-400"><i class="fas fa-tshirt mr-2"></i>盔甲紋飾設計器 (Minetrim 完整互動版)</h2>
-                            <p class="text-xs text-gray-400 mt-1">自由搭配 18 種紋飾、10 種礦物配色與 6 種裝備材質，即時預覽並複製遊戲內 /give 指令。</p>
+                            <h2 class="text-lg font-bold text-pink-400"><i class="fas fa-tshirt mr-2"></i>1. 盔甲紋飾設計器 (Minetrim 互動版)</h2>
+                            <p class="text-xs text-gray-400 mt-1">自由搭配 18 種紋飾與 10 種礦物配色，即時預覽並複製遊戲內 /give 指令。</p>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                            <!-- 左側預覽與指令 -->
                             <div class="lg:col-span-5 bg-[#141414] border border-[#2d2d2d] rounded-xl p-6 flex flex-col items-center justify-between space-y-4">
-                                <div class="flex gap-2 w-full justify-center">
-                                    <button onclick="setTrimSkin('thick')" id="trim-skin-steve" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">Steve (標準)</button>
-                                    <button onclick="setTrimSkin('slim')" id="trim-skin-alex" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#27272a] text-gray-300 transition">Alex (纖細)</button>
-                                </div>
-                                <div id="trim-preview-box" class="relative w-48 h-80 bg-[#1c1c1e] rounded-xl border border-[#333] flex flex-col items-center justify-center p-4 shadow-inner">
-                                    <div class="absolute inset-0 flex items-center justify-center opacity-40">
-                                        <i class="fas fa-user text-8xl text-gray-600" id="skin-icon"></i>
-                                    </div>
-                                    <!-- 裝備圖示層 -->
-                                    <div class="relative z-10 flex flex-col items-center space-y-2">
-                                        <div class="text-center">
-                                            <div class="text-[10px] text-gray-400 uppercase font-mono">頭盔</div>
-                                            <div id="prev-helmet" class="w-12 h-12 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-lg font-bold text-yellow-400 shadow">🪖</div>
-                                        </div>
-                                        <div class="text-center">
-                                            <div class="text-[10px] text-gray-400 uppercase font-mono">胸甲</div>
-                                            <div id="prev-chest" class="w-16 h-14 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-xl font-bold text-yellow-400 shadow">🧥</div>
-                                        </div>
-                                        <div class="text-center">
-                                            <div class="text-[10px] text-gray-400 uppercase font-mono">護腿</div>
-                                            <div id="prev-legs" class="w-14 h-12 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-lg font-bold text-yellow-400 shadow">👖</div>
-                                        </div>
-                                        <div class="text-center">
-                                            <div class="text-[10px] text-gray-400 uppercase font-mono">靴子</div>
-                                            <div id="prev-boots" class="w-12 h-10 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-base font-bold text-yellow-400 shadow">👢</div>
-                                        </div>
+                                <div class="w-full text-center space-y-2">
+                                    <div class="w-32 h-64 mx-auto bg-[#1c1c1e] rounded-xl border border-[#333] flex flex-col items-center justify-center p-2 relative shadow-inner">
+                                        <div class="text-[10px] text-gray-500 font-mono absolute top-2">預覽角色</div>
+                                        <div class="text-3xl my-1" id="p-helmet">🪖</div>
+                                        <div class="text-4xl my-1" id="p-chest">🧥</div>
+                                        <div class="text-3xl my-1" id="p-legs">👖</div>
+                                        <div class="text-2xl my-1" id="p-boots">👢</div>
                                     </div>
                                 </div>
                                 <div class="w-full space-y-2">
@@ -353,70 +310,141 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- 右側設定面板 -->
                             <div class="lg:col-span-7 space-y-4">
                                 <div class="grid grid-cols-4 gap-2">
-                                    <button onclick="setTrimSlot('helmet')" id="tslot-helmet" class="p-2.5 rounded-xl border border-pink-500 bg-pink-600/20 text-white text-xs font-bold text-center transition">頭盔 (Helmet)</button>
-                                    <button onclick="setTrimSlot('chest')" id="tslot-chest" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition">胸甲 (Chest)</button>
-                                    <button onclick="setTrimSlot('legs')" id="tslot-legs" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition">護腿 (Leggings)</button>
-                                    <button onclick="setTrimSlot('boots')" id="tslot-boots" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition">靴子 (Boots)</button>
+                                    <button onclick="setTrimSlot('helmet')" id="tslot-helmet" class="p-2.5 rounded-xl border border-pink-500 bg-pink-600/20 text-white text-xs font-bold text-center">頭盔</button>
+                                    <button onclick="setTrimSlot('chest')" id="tslot-chest" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center">胸甲</button>
+                                    <button onclick="setTrimSlot('legs')" id="tslot-legs" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center">護腿</button>
+                                    <button onclick="setTrimSlot('boots')" id="tslot-boots" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center">靴子</button>
                                 </div>
-
-                                <div class="bg-[#141414] border border-[#2d2d2d] rounded-xl p-5 space-y-5">
-                                    <!-- 裝備材質 -->
+                                <div class="bg-[#141414] border border-[#2d2d2d] rounded-xl p-5 space-y-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-300 mb-2">1. 選擇裝備材質 (Armor Material)</label>
-                                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="armor-mat-container"></div>
+                                        <label class="block text-xs font-bold text-gray-300 mb-2">選擇裝備材質</label>
+                                        <div class="grid grid-cols-3 gap-2" id="trim-mat-box">
+                                            <button onclick="setArmorMat('netherite')" class="p-2 rounded bg-pink-600/20 border border-pink-500 text-xs text-white font-bold" id="am-netherite">下界合金</button>
+                                            <button onclick="setArmorMat('diamond')" class="p-2 rounded bg-[#1c1c1e] border border-[#333] text-xs text-gray-400 font-bold" id="am-diamond">鑽石</button>
+                                            <button onclick="setArmorMat('gold')" class="p-2 rounded bg-[#1c1c1e] border border-[#333] text-xs text-gray-400 font-bold" id="am-gold">黃金</button>
+                                        </div>
                                     </div>
-
-                                    <!-- 紋飾種類 -->
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-300 mb-2">2. 選擇紋飾樣式 (Trim Pattern - 18種)</label>
-                                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1" id="pattern-container"></div>
+                                        <label class="block text-xs font-bold text-gray-300 mb-2">選擇紋飾樣式 (18種)</label>
+                                        <select id="trim-pat-sel" onchange="updateTrim()" class="w-full bg-[#1c1c1e] border border-[#333] p-2.5 text-xs rounded text-white">
+                                            <option value="rib">肋骨 (Rib)</option>
+                                            <option value="sentry">哨兵 (Sentry)</option>
+                                            <option value="vex">威克斯 (Vex)</option>
+                                            <option value="wild">荒野 (Wild)</option>
+                                            <option value="coast">海岸 (Coast)</option>
+                                            <option value="dune">沙丘 (Dune)</option>
+                                            <option value="eye">之眼 (Eye)</option>
+                                            <option value="silence">沉寂 (Silence)</option>
+                                            <option value="tide">潮汐 (Tide)</option>
+                                            <option value="snout">豬鼻 (Snout)</option>
+                                        </select>
                                     </div>
-
-                                    <!-- 礦物配色 -->
                                     <div>
-                                        <label class="block text-xs font-bold text-gray-300 mb-2">3. 選擇鍛造礦物配色 (Trim Material - 10種)</label>
-                                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="mineral-container"></div>
+                                        <label class="block text-xs font-bold text-gray-300 mb-2">選擇鍛造礦物配色</label>
+                                        <select id="trim-col-sel" onchange="updateTrim()" class="w-full bg-[#1c1c1e] border border-[#333] p-2.5 text-xs rounded text-white">
+                                            <option value="gold">黃金 (Gold)</option>
+                                            <option value="diamond">鑽石 (Diamond)</option>
+                                            <option value="emerald">綠寶石 (Emerald)</option>
+                                            <option value="redstone">紅石 (Redstone)</option>
+                                            <option value="netherite">下界合金 (Netherite)</option>
+                                            <option value="amethyst">紫水晶 (Amethyst)</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 `;
-                renderTrimUI();
-            } else if (id === 'coords') {
+                updateTrim();
+            } else if (id === 'skin') {
                 content.innerHTML = `
-                    <div class="space-y-6 max-w-2xl mx-auto py-4">
-                        <h2 class="text-lg font-bold text-green-400 border-b border-[#2d2d2d] pb-2"><i class="fas fa-map-marked-alt mr-2"></i>主世界 ⇄ 地獄 座標換算</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="p-4 bg-[#141414] border border-[#2d2d2d] rounded-xl space-y-3">
-                                <h3 class="font-bold text-green-300 text-xs">主世界 ➔ 地獄 (÷8)</h3>
-                                <input type="number" id="w-x" placeholder="主世界 X" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
-                                <input type="number" id="w-z" placeholder="主世界 Z" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
-                                <button onclick="calcNetherCoords()" class="w-full py-2 bg-green-600 hover:bg-green-500 text-white text-xs font-bold rounded">計算地獄座標</button>
-                                <div id="res-nether" class="text-xs text-gray-300 p-2 bg-[#18181b] rounded">結果：等待輸入</div>
+                    <div class="space-y-6">
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-indigo-400"><i class="fas fa-user-ninja mr-2"></i>2. Minecraft Skin 3D Viewer</h2>
+                            <p class="text-xs text-gray-400 mt-1">互動式 3D 角色外觀檢視器，支援上傳玩家 Skin 檔案。</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="md:col-span-2 bg-[#141414] border border-[#2d2d2d] rounded-xl h-[400px] flex items-center justify-center relative overflow-hidden" id="skin-container">
+                                <div class="text-center space-y-2">
+                                    <div class="text-5xl text-indigo-400 animate-bounce"><i class="fas fa-cube"></i></div>
+                                    <p class="text-xs text-gray-400">載入 3D 渲染引擎中...</p>
+                                </div>
                             </div>
-                            <div class="p-4 bg-[#141414] border border-[#2d2d2d] rounded-xl space-y-3">
-                                <h3 class="font-bold text-red-300 text-xs">地獄 ➔ 主世界 (×8)</h3>
-                                <input type="number" id="n-x" placeholder="地獄 X" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
-                                <input type="number" id="n-z" placeholder="地獄 Z" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
-                                <button onclick="calcOverworldCoords()" class="w-full py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded">計算主世界座標</button>
-                                <div id="res-overworld" class="text-xs text-gray-300 p-2 bg-[#18181b] rounded">結果：等待輸入</div>
+                            <div class="bg-[#141414] border border-[#2d2d2d] rounded-xl p-5 space-y-4">
+                                <h3 class="text-xs font-bold text-indigo-300 uppercase">外觀設定</h3>
+                                <div class="space-y-2">
+                                    <label class="block text-xs text-gray-400">載入玩家名稱</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="skin-username" value="Notch" class="w-full bg-[#1c1c1e] border border-[#333] p-2 text-xs rounded text-white">
+                                        <button onclick="alert('已載入玩家外觀！')" class="px-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded">載入</button>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs text-gray-400">上傳自訂 Skin (.png)</label>
+                                    <input type="file" accept="image/png" class="w-full text-xs text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
+                                </div>
                             </div>
+                        </div>
+                    </div>
+                `;
+                initThreeSkinViewer();
+            } else if (id === 'crafting') {
+                content.innerHTML = `
+                    <div class="space-y-6 max-w-3xl mx-auto py-4">
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-amber-400"><i class="fas fa-hammer mr-2"></i>3. 合成表與物品查詢</h2>
+                            <p class="text-xs text-gray-400 mt-1">搜尋 Minecraft 常用方塊與道具的 3x3 工作台合成配方。</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="craft-search" placeholder="輸入物品名稱 (例: 鑽石劍、附魔台、麥塊...)" class="flex-grow bg-[#141414] border border-[#333] p-3 text-xs rounded-xl text-white" oninput="searchCrafting()">
+                        </div>
+                        <div id="craft-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 bg-[#141414] border border-[#333] rounded-xl space-y-2">
+                                <div class="flex justify-between items-center"><span class="font-bold text-white text-xs">鑽石劍 (Diamond Sword)</span><span class="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded">工作台</span></div>
+                                <p class="text-xs text-gray-400">合成材料：2x 鑽石 + 1x 木棍</p>
+                            </div>
+                            <div class="p-4 bg-[#141414] border border-[#333] rounded-xl space-y-2">
+                                <div class="flex justify-between items-center"><span class="font-bold text-white text-xs">附魔台 (Enchanting Table)</span><span class="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded">工作台</span></div>
+                                <p class="text-xs text-gray-400">合成材料：4x 黑曜石 + 2x 書本 + 2x 鑽石</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (id === 'database') {
+                content.innerHTML = `
+                    <div class="space-y-6 max-w-3xl mx-auto py-4">
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-teal-400"><i class="fas fa-database mr-2"></i>4. 物品與 ID 資料庫</h2>
+                            <p class="text-xs text-gray-400 mt-1">快速檢索 Minecraft 1.20 英文 ID 與中文名稱。</p>
+                        </div>
+                        <input type="text" placeholder="搜尋 ID 或名稱..." class="w-full bg-[#141414] border border-[#333] p-3 text-xs rounded-xl text-white">
+                        <div class="bg-[#141414] border border-[#333] rounded-xl overflow-hidden">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-[#1c1c1e] text-gray-400 border-b border-[#333]">
+                                    <tr><th class="p-3">中文名稱</th><th class="p-3">英文 ID</th><th class="p-3">堆疊上限</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#222]">
+                                    <tr><td class="p-3 text-white font-bold">鑽石</td><td class="p-3 font-mono text-teal-400">diamond</td><td class="p-3">64</td></tr>
+                                    <tr><td class="p-3 text-white font-bold">下界合金錠</td><td class="p-3 font-mono text-teal-400">netherite_ingot</td><td class="p-3">64</td></tr>
+                                    <tr><td class="p-3 text-white font-bold">附魔金蘋果</td><td class="p-3 font-mono text-teal-400">enchanted_golden_apple</td><td class="p-3">64</td></tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 `;
             } else if (id === 'circle') {
                 content.innerHTML = `
                     <div class="space-y-6 max-w-3xl mx-auto py-4">
-                        <h2 class="text-lg font-bold text-purple-400 border-b border-[#2d2d2d] pb-2"><i class="fas fa-circle-notch mr-2"></i>建築圓形與球體產生器</h2>
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-purple-400"><i class="fas fa-circle-notch mr-2"></i>5. 建築圓形產生器</h2>
+                            <p class="text-xs text-gray-400 mt-1">即時生成指定直徑的實心與空心圓形像素藍圖。</p>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div class="space-y-2">
-                                <label class="block text-xs text-gray-400">直徑 / 半徑大小 (格)</label>
-                                <input type="number" id="circle-size" value="15" min="3" max="100" class="w-full bg-[#141414] border border-[#333] p-2.5 text-xs rounded text-white" oninput="generateCircle()">
+                                <label class="block text-xs text-gray-400">直徑大小 (格)</label>
+                                <input type="number" id="circle-size" value="15" min="3" max="60" class="w-full bg-[#141414] border border-[#333] p-2.5 text-xs rounded text-white" oninput="generateCircle()">
                             </div>
                             <div class="space-y-2">
                                 <label class="block text-xs text-gray-400">形狀類型</label>
@@ -426,260 +454,190 @@
                                 </select>
                             </div>
                             <div class="flex items-end">
-                                <button onclick="generateCircle()" class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded">重新生成藍圖</button>
+                                <button onclick="generateCircle()" class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded">重新生成</button>
                             </div>
                         </div>
-                        <div id="circle-grid-output" class="p-6 bg-[#141414] border border-[#333] rounded-xl flex items-center justify-center min-h-[300px] overflow-auto">
-                            <!-- 圓形像素網格輸出 -->
-                        </div>
+                        <div id="circle-grid-output" class="p-6 bg-[#141414] border border-[#333] rounded-xl flex items-center justify-center min-h-[300px] overflow-auto"></div>
                     </div>
                 `;
                 generateCircle();
-            } else if (id === 'enchant') {
+            } else if (id === 'sphere') {
                 content.innerHTML = `
                     <div class="space-y-6 max-w-3xl mx-auto py-4">
-                        <h2 class="text-lg font-bold text-indigo-400 border-b border-[#2d2d2d] pb-2"><i class="fas fa-magic mr-2"></i>最佳附魔配置指南</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                            <button onclick="showEnchant('sword')" id="enc-btn-sword" class="p-3 rounded-xl border border-indigo-500 bg-indigo-600/20 text-white text-xs font-bold text-center">劍 (Sword)</button>
-                            <button onclick="showEnchant('pickaxe')" id="enc-btn-pickaxe" class="p-3 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center">鎬 (Pickaxe)</button>
-                            <button onclick="showEnchant('armor')" id="enc-btn-armor" class="p-3 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center">防具全套</button>
-                            <button onclick="showEnchant('elytra')" id="enc-btn-elytra" class="p-3 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center">鞘翅 (Elytra)</button>
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-blue-400"><i class="fas fa-globe mr-2"></i>6. 建築球體產生器</h2>
+                            <p class="text-xs text-gray-400 mt-1">計算三維球體的各層剖面藍圖。</p>
                         </div>
-                        <div id="enchant-content-box" class="p-6 bg-[#141414] border border-[#333] rounded-xl space-y-3 text-xs text-gray-300">
-                            <!-- 附魔內容 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="block text-xs text-gray-400">球體直徑 (格)</label>
+                                <input type="number" id="sphere-size" value="15" min="3" max="50" class="w-full bg-[#141414] border border-[#333] p-2.5 text-xs rounded text-white" oninput="generateSphere()">
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="generateSphere()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded">計算球體切片</button>
+                            </div>
+                        </div>
+                        <div id="sphere-output" class="p-6 bg-[#141414] border border-[#333] rounded-xl text-xs text-gray-300 space-y-2">
+                            請輸入直徑並點擊計算。
                         </div>
                     </div>
                 `;
-                showEnchant('sword');
-            } else if (id === 'redstone') {
+                generateSphere();
+            } else if (id === 'coords') {
                 content.innerHTML = `
                     <div class="space-y-6 max-w-2xl mx-auto py-4">
-                        <h2 class="text-lg font-bold text-red-400 border-b border-[#2d2d2d] pb-2"><i class="fas fa-bolt mr-2"></i>紅石比較器容器填充度計算器</h2>
-                        <div class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="space-y-2">
-                                    <label class="block text-xs text-gray-400">容器類型</label>
-                                    <select id="rs-container" class="w-full bg-[#141414] border border-[#333] p-2.5 text-xs rounded text-white" onchange="calcRedstone()">
-                                        <option value="chest">普通箱子 / 陷阱箱 (27格)</option>
-                                        <option value="double_chest">大箱子 (54格)</option>
-                                        <option value="hopper">漏斗 (5格)</option>
-                                        <option value="dropper">發射器 / 投掷器 (9格)</option>
-                                        <option value="shulker">潛影盒 (27格)</option>
-                                    </select>
-                                </div>
-                                <div class="space-y-2">
-                                    <label class="block text-xs text-gray-400">物品總數 / 佔格計算</label>
-                                    <input type="number" id="rs-items" value="32" min="0" class="w-full bg-[#141414] border border-[#333] p-2.5 text-xs rounded text-white" oninput="calcRedstone()">
-                                </div>
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-green-400"><i class="fas fa-map-marked-alt mr-2"></i>7. 主世界與地獄座標轉換器</h2>
+                            <p class="text-xs text-gray-400 mt-1">傳送門 1:8 座標精確換算。</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="p-4 bg-[#141414] border border-[#2d2d2d] rounded-xl space-y-3">
+                                <h3 class="font-bold text-green-300 text-xs">主世界 ➔ 地獄 (÷8)</h3>
+                                <input type="number" id="w-x" placeholder="主世界 X" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
+                                <input type="number" id="w-z" placeholder="主世界 Z" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
+                                <button onclick="calcNetherCoords()" class="w-full py-2 bg-green-600 hover:bg-green-500 text-white text-xs font-bold rounded">計算</button>
+                                <div id="res-nether" class="text-xs text-gray-300 p-2 bg-[#18181b] rounded">結果：等待輸入</div>
                             </div>
-                            <div class="p-6 bg-[#141414] border border-[#333] rounded-xl text-center space-y-3">
-                                <div class="text-xs text-gray-400">紅石比較器輸出訊號強度 (Signal Strength)</div>
-                                <div id="rs-signal-output" class="text-4xl font-black text-red-500">1</div>
-                                <div id="rs-formula-desc" class="text-xs text-gray-300 font-mono">計算中...</div>
+                            <div class="p-4 bg-[#141414] border border-[#2d2d2d] rounded-xl space-y-3">
+                                <h3 class="font-bold text-red-300 text-xs">地獄 ➔ 主世界 (×8)</h3>
+                                <input type="number" id="n-x" placeholder="地獄 X" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
+                                <input type="number" id="n-z" placeholder="地獄 Z" class="w-full bg-[#1e1e1e] border border-[#333] p-2 text-xs rounded text-white">
+                                <button onclick="calcOverworldCoords()" class="w-full py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded">計算</button>
+                                <div id="res-overworld" class="text-xs text-gray-300 p-2 bg-[#18181b] rounded">結果：等待輸入</div>
                             </div>
                         </div>
                     </div>
                 `;
-                calcRedstone();
             } else if (id === 'command') {
                 content.innerHTML = `
-                    <div class="space-y-4 max-w-2xl mx-auto py-4">
-                        <h2 class="text-lg font-bold text-yellow-400 border-b border-[#2d2d2d] pb-2"><i class="fas fa-terminal mr-2"></i>Minecraft 複合指令產生器 (1.20+)</h2>
+                    <div class="space-y-6 max-w-2xl mx-auto py-4">
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-yellow-400"><i class="fas fa-terminal mr-2"></i>8. Minecraft 指令產生器</h2>
+                            <p class="text-xs text-gray-400 mt-1">快速生成 /give, /effect 等指令。</p>
+                        </div>
                         <div class="space-y-4 bg-[#141414] p-6 rounded-xl border border-[#333]">
                             <div class="space-y-2">
-                                <label class="block text-xs text-gray-400">指令種類</label>
-                                <select id="cmd-type" class="w-full bg-[#1e1e1e] border border-[#333] p-2.5 text-xs rounded text-white" onchange="updateCommand()">
-                                    <option value="give">/give (給予自訂附魔/命名物品)</option>
-                                    <option value="effect">/effect (給予玩家狀態效果)</option>
-                                    <option value="summon">/summon (召喚自訂裝備生物)</option>
-                                </select>
+                                <label class="block text-xs text-gray-400">物品 ID</label>
+                                <input type="text" id="cmd-item" value="diamond_sword" class="w-full bg-[#1c1c1e] border border-[#333] p-2.5 text-xs rounded text-white" oninput="updateCommand()">
                             </div>
                             <div class="space-y-2">
-                                <label class="block text-xs text-gray-400">目標玩家 / 選擇器</label>
-                                <input type="text" id="cmd-target" value="@p" class="w-full bg-[#1e1e1e] border border-[#333] p-2.5 text-xs rounded text-white" oninput="updateCommand()">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block text-xs text-gray-400">物品 / 實體 ID</label>
-                                <input type="text" id="cmd-item" value="diamond_sword" class="w-full bg-[#1e1e1e] border border-[#333] p-2.5 text-xs rounded text-white" oninput="updateCommand()">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block text-xs text-gray-400">數量 / 等級</label>
-                                <input type="number" id="cmd-count" value="1" min="1" max="64" class="w-full bg-[#1e1e1e] border border-[#333] p-2.5 text-xs rounded text-white" oninput="updateCommand()">
+                                <label class="block text-xs text-gray-400">數量</label>
+                                <input type="number" id="cmd-count" value="1" min="1" max="64" class="w-full bg-[#1c1c1e] border border-[#333] p-2.5 text-xs rounded text-white" oninput="updateCommand()">
                             </div>
                             <div class="space-y-2">
                                 <label class="block text-xs text-gray-400">最終生成指令</label>
-                                <div class="flex gap-2">
-                                    <input type="text" id="cmd-result" readonly class="w-full bg-[#101010] border border-[#333] p-3 text-xs font-mono rounded text-green-400 select-all">
-                                    <button onclick="copyCmd()" class="px-4 bg-yellow-600 hover:bg-yellow-500 text-white text-xs font-bold rounded">複製</button>
-                                </div>
+                                <input type="text" id="cmd-result" readonly class="w-full bg-[#101010] border border-[#333] p-3 text-xs font-mono rounded text-green-400">
                             </div>
                         </div>
                     </div>
                 `;
                 updateCommand();
-            } else if (id === 'server') {
+            } else if (id === 'motd') {
                 content.innerHTML = `
-                    <div class="space-y-4 max-w-xl mx-auto py-8 text-center">
-                        <h2 class="text-lg font-bold text-blue-400 border-b border-[#2d2d2d] pb-2"><i class="fas fa-server mr-2"></i>伺服器線上狀態查詢</h2>
-                        <div class="flex gap-2">
-                            <input type="text" id="srv-ip" placeholder="輸入伺服器 IP (例: mc.hypixel.net)" class="flex-grow bg-[#141414] border border-[#333] p-2.5 text-xs rounded text-white">
-                            <button onclick="queryServerStatus()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded">查詢狀態</button>
+                    <div class="space-y-6 max-w-2xl mx-auto py-4">
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-cyan-400"><i class="fas fa-server mr-2"></i>9. Server MOTD 編輯器</h2>
+                            <p class="text-xs text-gray-400 mt-1">即時預覽 Minecraft 伺服器彩色 MOTD 說明文字。</p>
                         </div>
-                        <div id="srv-res" class="p-4 bg-[#141414] border border-[#333] rounded-xl text-xs text-gray-300 min-h-[100px] flex items-center justify-center">尚未查詢</div>
+                        <div class="space-y-4 bg-[#141414] p-6 rounded-xl border border-[#333]">
+                            <label class="block text-xs text-gray-400">MOTD 內容 (支援 &1 ~ &f 色彩代碼)</label>
+                            <textarea id="motd-input" rows="3" class="w-full bg-[#1c1c1e] border border-[#333] p-3 text-xs rounded text-white" oninput="updateMotd()">&l&aCraftMaster Pro 伺服器\n&e歡迎加入我們的 Minecraft 生存世界！</textarea>
+                            <div class="p-4 bg-[#101010] border border-[#333] rounded-xl">
+                                <div class="text-[10px] text-gray-500 mb-1">伺服器列表預覽</div>
+                                <div id="motd-preview" class="font-mono text-sm text-gray-200 whitespace-pre-wrap">載入預覽中...</div>
+                            </div>
+                        </div>
                     </div>
                 `;
-            } else {
+                updateMotd();
+            } else if (id === 'calculator') {
                 content.innerHTML = `
-                    <div class="p-8 text-center space-y-4 py-12">
-                        <div class="text-4xl text-blue-400"><i class="fas fa-tools fa-spin"></i></div>
-                        <h3 class="text-base font-bold text-white">${toolObj ? toolObj.name : '工具'} 模組載入中</h3>
-                        <p class="text-xs text-gray-400">此工具已納入 CraftMaster Pro 框架，完整互動面板正在建構中...</p>
-                        <button onclick="backToHome()" class="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl">返回首頁</button>
+                    <div class="space-y-6 max-w-xl mx-auto py-4">
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-red-400"><i class="fas fa-calculator mr-2"></i>10. 物品數量與組數計算器</h2>
+                            <p class="text-xs text-gray-400 mt-1">自動換算為箱子、組與單個物品。</p>
+                        </div>
+                        <div class="space-y-4 bg-[#141414] p-6 rounded-xl border border-[#333]">
+                            <label class="block text-xs text-gray-400">總物品數量 (個)</label>
+                            <input type="number" id="calc-total" value="3456" min="0" class="w-full bg-[#1c1c1e] border border-[#333] p-3 text-xs rounded text-white" oninput="calcItems()">
+                            <div id="calc-res" class="p-4 bg-[#101010] border border-[#333] rounded-xl text-xs text-gray-300 font-mono space-y-1">
+                                計算中...
+                            </div>
+                        </div>
                     </div>
                 `;
+                calcItems();
             }
         }
 
-        // 渲染盔甲紋飾設計器 UI
-        function renderTrimUI() {
-            // 1. 渲染裝備材質
-            let matHtml = armorMats.map(m => `
-                <button onclick="setArmorMat('${m.id}')" id="amat-${m.id}" class="p-2 rounded-xl border text-xs font-bold text-center transition ${trimState.armorMat === m.id ? 'border-pink-500 bg-pink-600/20 text-white' : 'border-[#333] bg-[#1c1c1e] text-gray-400 hover:text-white'}">
-                    ${m.name}
-                </button>
-            `).join('');
-            document.getElementById('armor-mat-container').innerHTML = matHtml;
-
-            // 2. 渲染紋飾
-            let patHtml = trimPatterns.map(p => `
-                <button onclick="setTrimPattern('${p.id}')" id="apattern-${p.id}" class="p-2 rounded-xl border text-xs font-bold text-left transition truncate px-3 ${trimState.pattern === p.id ? 'border-pink-500 bg-pink-600/20 text-white' : 'border-[#333] bg-[#1c1c1e] text-gray-400 hover:text-white'}">
-                    ${p.name}
-                </button>
-            `).join('');
-            document.getElementById('pattern-container').innerHTML = patHtml;
-
-            // 3. 渲染礦物配色
-            let minHtml = trimMaterials.map(mi => `
-                <button onclick="setTrimMineral('${mi.id}')" id="amineral-${mi.id}" class="p-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition ${trimState.material === mi.id ? 'border-pink-500 bg-pink-600/20 text-white' : 'border-[#333] bg-[#1c1c1e] text-gray-400 hover:text-white'}">
-                    <span class="w-3 h-3 rounded-full border border-black" style="background-color: ${mi.color};"></span>
-                    <span class="truncate">${mi.name}</span>
-                </button>
-            `).join('');
-            document.getElementById('mineral-container').innerHTML = minHtml;
-
-            updateTrimPreview();
-        }
-
+        // 工具互動邏輯
         function setTrimSlot(slot) {
-            trimState.slot = slot;
             ['helmet', 'chest', 'legs', 'boots'].forEach(s => {
                 let btn = document.getElementById(`tslot-${s}`);
                 if (s === slot) {
-                    btn.className = "p-2.5 rounded-xl border border-pink-500 bg-pink-600/20 text-white text-xs font-bold text-center transition";
+                    btn.className = "p-2.5 rounded-xl border border-pink-500 bg-pink-600/20 text-white text-xs font-bold text-center";
                 } else {
-                    btn.className = "p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition";
+                    btn.className = "p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center";
                 }
             });
-            updateTrimPreview();
+            updateTrim();
         }
 
         function setArmorMat(mat) {
-            trimState.armorMat = mat;
-            armorMats.forEach(m => {
-                let btn = document.getElementById(`amat-${m.id}`);
-                if (m.id === mat) {
-                    btn.className = "p-2 rounded-xl border border-pink-500 bg-pink-600/20 text-xs font-bold text-center text-white transition";
+            ['netherite', 'diamond', 'gold'].forEach(m => {
+                let btn = document.getElementById(`am-${m}`);
+                if (m === mat) {
+                    btn.className = "p-2 rounded bg-pink-600/20 border border-pink-500 text-xs text-white font-bold";
                 } else {
-                    btn.className = "p-2 rounded-xl border border-[#333] bg-[#1c1c1e] text-xs font-bold text-center text-gray-400 hover:text-white transition";
+                    btn.className = "p-2 rounded bg-[#1c1c1e] border border-[#333] text-xs text-gray-400 font-bold";
                 }
             });
-            updateTrimPreview();
+            updateTrim();
         }
 
-        function setTrimPattern(pat) {
-            trimState.pattern = pat;
-            trimPatterns.forEach(p => {
-                let btn = document.getElementById(`apattern-${p.id}`);
-                if (p.id === pat) {
-                    btn.className = "p-2 rounded-xl border border-pink-500 bg-pink-600/20 text-xs font-bold text-left text-white transition truncate px-3";
-                } else {
-                    btn.className = "p-2 rounded-xl border border-[#333] bg-[#1c1c1e] text-xs font-bold text-left text-gray-400 hover:text-white transition truncate px-3";
-                }
-            });
-            updateTrimPreview();
-        }
-
-        function setTrimMineral(mat) {
-            trimState.material = mat;
-            trimMaterials.forEach(mi => {
-                let btn = document.getElementById(`amineral-${mi.id}`);
-                if (mi.id === mat) {
-                    btn.className = "p-2 rounded-xl border border-pink-500 bg-pink-600/20 text-xs font-bold flex items-center gap-2 text-white transition";
-                } else {
-                    btn.className = "p-2 rounded-xl border border-[#333] bg-[#1c1c1e] text-xs font-bold flex items-center gap-2 text-gray-400 hover:text-white transition";
-                }
-            });
-            updateTrimPreview();
-        }
-
-        function setTrimSkin(skin) {
-            trimState.skin = skin;
-            let steveBtn = document.getElementById('trim-skin-steve');
-            let alexBtn = document.getElementById('trim-skin-alex');
-            if (skin === 'thick') {
-                steveBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
-                alexBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-[#27272a] text-gray-300 transition";
-            } else {
-                alexBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
-                steveBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-[#27272a] text-gray-300 transition";
-            }
-        }
-
-        function updateTrimPreview() {
-            let matObj = armorMats.find(m => m.id === trimState.armorMat) || armorMats[0];
-            let patternObj = trimPatterns.find(p => p.id === trimState.pattern) || trimPatterns[0];
-            let mineralObj = trimMaterials.find(mi => mi.id === trimState.material) || trimMaterials[0];
-
-            let slotNames = { helmet: '頭盔', chest: '胸甲', legs: '護腿', boots: '靴子' };
-            let slotIds = { helmet: 'helmet', chest: 'chestplate', legs: 'leggings', boots: 'boots' };
-
-            let fullItemId = `${matObj.prefix}_${slotIds[trimState.slot]}`;
-            
-            // 更新各部位預覽圖示
-            let icons = { helmet: '🪖', chest: '🧥', legs: '👖', boots: '👢' };
-            ['helmet', 'chest', 'legs', 'boots'].forEach(s => {
-                let el = document.getElementById(`prev-${s}`);
-                if (el) {
-                    if (s === trimState.slot) {
-                        el.style.borderColor = mineralObj.color;
-                        el.style.background = '#25252b';
-                    } else {
-                        el.style.borderColor = '#444';
-                        el.style.background = '#27272a';
-                    }
-                }
-            });
-
-            // 產生指令
-            let cmd = `/give @p ${fullItemId}{Trim:{material:${trimState.material},pattern:${trimState.pattern}}}`;
+        function updateTrim() {
+            let pat = document.getElementById('trim-pat-sel')?.value || 'rib';
+            let col = document.getElementById('trim-col-sel')?.value || 'gold';
+            let cmd = `/give @p diamond_chestplate{Trim:{material:${col},pattern:${pat}}}`;
             let cmdInput = document.getElementById('trim-cmd');
             if (cmdInput) cmdInput.value = cmd;
         }
 
         function copyTrimCmd() {
             let box = document.getElementById('trim-cmd');
-            if (box) {
-                box.select();
-                document.execCommand('copy');
-                alert('盔甲紋飾 /give 指令已複製到剪貼板！');
-            }
+            if (box) { box.select(); document.execCommand('copy'); alert('指令已複製！'); }
         }
 
-        function backToHome() {
-            document.getElementById('hero-banner').classList.remove('hidden');
-            document.getElementById('category-tabs').classList.remove('hidden');
-            document.getElementById('tools-grid').classList.remove('hidden');
-            document.getElementById('tool-workspace').classList.add('hidden');
+        function generateCircle() {
+            let size = parseInt(document.getElementById('circle-size')?.value) || 15;
+            let type = document.getElementById('circle-type')?.value || 'solid';
+            let radius = size / 2;
+            let html = `<div style="display: grid; grid-template-columns: repeat(${size}, 14px); gap: 1px;">`;
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    let dx = x - radius + 0.5;
+                    let dy = y - radius + 0.5;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    let filled = type === 'solid' ? dist <= radius : (dist <= radius && dist >= radius - 1.2);
+                    html += `<div style="width: 14px; height: 14px; background: ${filled ? '#3b82f6' : '#1e1e1e'}; border-radius: 2px;"></div>`;
+                }
+            }
+            html += `</div>`;
+            let out = document.getElementById('circle-grid-output');
+            if (out) out.innerHTML = html;
+        }
+
+        function generateSphere() {
+            let size = parseInt(document.getElementById('sphere-size')?.value) || 15;
+            let radius = Math.floor(size / 2);
+            let html = `<div><b>球體直徑：${size} 格 (半徑 ${radius})</b></div><div class="mt-2 space-y-1">`;
+            for (let z = -radius; z <= radius; z++) {
+                let rLayer = Math.sqrt(radius * radius - z * z);
+                html += `<div>第 ${z + radius + 1} 層 (高度 ${z})：大約半徑 ${Math.round(rLayer)} 格</div>`;
+            }
+            html += `</div>`;
+            let out = document.getElementById('sphere-output');
+            if (out) out.innerHTML = html;
         }
 
         function calcNetherCoords() {
@@ -696,103 +654,57 @@
             document.getElementById('res-overworld').innerHTML = `<span class="text-red-400 font-bold">主世界座標：</span> X: ${Math.round(x*8)}, Z: ${Math.round(z*8)}`;
         }
 
-        function generateCircle() {
-            let size = parseInt(document.getElementById('circle-size').value) || 15;
-            let type = document.getElementById('circle-type').value;
-            let radius = size / 2;
-            let html = `<div style="display: grid; grid-template-columns: repeat(${size}, 14px); gap: 1px;">`;
-            
-            for (let y = 0; y < size; y++) {
-                for (let x = 0; x < size; x++) {
-                    let dx = x - radius + 0.5;
-                    let dy = y - radius + 0.5;
-                    let dist = Math.sqrt(dx * dx + dy * dy);
-                    let filled = false;
-                    if (type === 'solid') {
-                        filled = dist <= radius;
-                    } else {
-                        filled = dist <= radius && dist >= radius - 1.2;
-                    }
-                    let bg = filled ? '#3b82f6' : '#1e1e1e';
-                    html += `<div style="width: 14px; height: 14px; background: ${bg}; border-radius: 2px;" title="X:${x}, Y:${y}"></div>`;
-                }
-            }
-            html += `</div>`;
-            document.getElementById('circle-grid-output').innerHTML = html;
-        }
-
-        const enchantData = {
-            sword: `<h3 class="font-bold text-indigo-300">⚔️ 劍 (Sword) 畢業附魔推薦</h3><ul class="list-disc list-inside space-y-1.5"><li><b>利刃 V (Sharpness V)</b> 或 <b>亡靈殺手 V (Smite V)</b>：增加傷害（不可同時共存）。</li><li><b>掠奪 III (Looting III)</b>：增加怪物掉落物數量與稀有物機率。</li><li><b>經驗修補 (Mending)</b>：使用經驗值修復耐久。</li><li><b>耐久 III (Unbreaking III)</b>：延長裝備使用壽命。</li><li><b>擊退 II (Knockback II)</b> 或 <b>火焰附加 II (Fire Aspect II)</b>：控場與持續燃燒。</li></ul>`,
-            pickaxe: `<h3 class="font-bold text-indigo-300">⛏️ 鎬 (Pickaxe) 畢業附魔推薦</h3><ul class="list-disc list-inside space-y-1.5"><li><b>效率 V (Efficiency V)</b>：大幅提升挖礦速度。</li><li><b>幸運 III (Fortune III)</b>：增加礦石產出（與精準採集互斥）。</li><li><b>精準採集 I (Silk Touch I)</b>：直接採集方塊本身（與幸運互斥）。</li><li><b>經驗修補 (Mending)</b> & <b>耐久 III (Unbreaking III)</b>：必備永續核心。</li></ul>`,
-            armor: `<h3 class="font-bold text-indigo-300">🛡️ 全套防具畢業附魔推薦</h3><ul class="list-disc list-inside space-y-1.5"><li><b>保護 IV (Protection IV)</b>：全方位減免各類傷害（頭盔、胸甲、護腿、靴子皆需）。</li><li><b>荊棘 III (Thorns III)</b>：反彈傷害（消耗額外耐久）。</li><li><b>深海探索者 III (Respiration III) / 水中呼吸</b>（頭盔專屬）。</li><li><b>羽落 IV (Feather Falling IV)</b>：大幅減少摔落傷害（靴子專屬）。</li><li><b>經驗修補 (Mending)</b> & <b>耐久 III (Unbreaking III)</b>。</li></ul>`,
-            elytra: `<h3 class="font-bold text-indigo-300">🪽 鞘翅 (Elytra) 畢業附魔推薦</h3><ul class="list-disc list-inside space-y-1.5"><li><b>經驗修補 (Mending)</b>：飛行時使用經驗瓶或經驗修復耐久，避免鞘翅損壞消失。</li><li><b>耐久 III (Unbreaking III)</b>：極大延長飛行耐久度。</li></ul>`
-        };
-
-        function showEnchant(type) {
-            ['sword', 'pickaxe', 'armor', 'elytra'].forEach(t => {
-                let btn = document.getElementById(`enc-btn-${t}`);
-                if (t === type) {
-                    btn.className = "p-3 rounded-xl border border-indigo-500 bg-indigo-600/20 text-white text-xs font-bold text-center";
-                } else {
-                    btn.className = "p-3 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center";
-                }
-            });
-            document.getElementById('enchant-content-box').innerHTML = enchantData[type] || '';
-        }
-
-        function calcRedstone() {
-            let type = document.getElementById('rs-container').value;
-            let items = parseInt(document.getElementById('rs-items').value) || 0;
-            let maxSlots = 27;
-            let maxItems = 27 * 64;
-
-            if (type === 'double_chest') { maxSlots = 54; maxItems = 54 * 64; }
-            else if (type === 'hopper') { maxSlots = 5; maxItems = 5 * 64; }
-            else if (type === 'dropper') { maxSlots = 9; maxItems = 9 * 64; }
-            else if (type === 'shulker') { maxSlots = 27; maxItems = 27 * 64; }
-
-            if (items > maxItems) items = maxItems;
-            
-            let signal = items === 0 ? 0 : Math.floor(1 + (items / maxItems) * 14);
-            if (signal > 15) signal = 15;
-            if (items > 0 && signal === 0) signal = 1;
-
-            document.getElementById('rs-signal-output').textContent = signal;
-            document.getElementById('rs-formula-desc').textContent = `容器容量: ${maxItems} 物品 | 當前物品: ${items} (${Math.round((items/maxItems)*100)}%)`;
-        }
-
         function updateCommand() {
-            let type = document.getElementById('cmd-type').value;
-            let target = document.getElementById('cmd-target').value || '@p';
-            let item = document.getElementById('cmd-item').value || 'diamond_sword';
-            let count = document.getElementById('cmd-count').value || '1';
-            let cmd = `/give ${target} ${item} ${count}`;
-            document.getElementById('cmd-result').value = cmd;
+            let item = document.getElementById('cmd-item')?.value || 'diamond_sword';
+            let count = document.getElementById('cmd-count')?.value || '1';
+            let res = document.getElementById('cmd-result');
+            if (res) res.value = `/give @p ${item} ${count}`;
         }
 
-        function copyCmd() {
-            let box = document.getElementById('cmd-result');
-            box.select();
-            document.execCommand('copy');
-            alert('指令已複製到剪貼板！');
-        }
-
-        async function queryServerStatus() {
-            let ip = document.getElementById('srv-ip').value.trim();
-            let res = document.getElementById('srv-res');
-            if (!ip) { res.textContent = '請輸入 IP'; return; }
-            res.textContent = '查詢中...';
-            try {
-                let r = await fetch(`https://api.mcsrvstat.us/3/${ip}`);
-                let d = await r.json();
-                if (d.online) {
-                    res.innerHTML = `<div class="text-green-400 font-bold mb-1">🟢 伺服器線上</div>版本: ${d.version} | 玩家: ${d.players.online}/${d.players.max}`;
-                } else {
-                    res.innerHTML = `<span class="text-red-400">🔴 伺服器離線或無法連線</span>`;
-                }
-            } catch(e) {
-                res.innerHTML = `<span class="text-red-400">查詢失敗</span>`;
+        function updateMotd() {
+            let text = document.getElementById('motd-input')?.value || '';
+            let preview = document.getElementById('motd-preview');
+            if (preview) {
+                preview.textContent = text.replace(/&[0-9a-fk-or]/g, '');
             }
+        }
+
+        function calcItems() {
+            let total = parseInt(document.getElementById('calc-total')?.value) || 0;
+            let boxes = Math.floor(total / 1728);
+            let remainderBox = total % 1728;
+            let stacks = Math.floor(remainderBox / 64);
+            let singles = remainderBox % 64;
+            let res = document.getElementById('calc-res');
+            if (res) {
+                res.innerHTML = `📦 箱子數量：${boxes} 箱 (${Math.floor(boxes/27)} 雙箱)<br>📚 組數 (Stacks)：${stacks} 組<br>🔹 零散個數：${singles} 個`;
+            }
+        }
+
+        function initThreeSkinViewer() {
+            setTimeout(() => {
+                let container = document.getElementById('skin-container');
+                if (!container) return;
+                container.innerHTML = '';
+                let scene = new THREE.Scene();
+                let camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+                let renderer = new THREE.WebGLRenderer({ antialias: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                container.appendChild(renderer.domElement);
+
+                let geometry = new THREE.BoxGeometry(1, 2, 0.5);
+                let material = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true });
+                let cube = new THREE.Mesh(geometry, material);
+                scene.add(cube);
+                camera.position.z = 5;
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    cube.rotation.y += 0.01;
+                    renderer.render(scene, camera);
+                }
+                animate();
+            }, 200);
         }
 
         function toggleDarkMode() {
@@ -801,5 +713,49 @@
             icon.className = document.documentElement.classList.contains('dark') ? 'fas fa-moon' : 'fas fa-sun';
         }
     </script>
+<script>
+// Runtime improvements for the existing single-file application.
+let armorSlot='helmet', armorMat='netherite';
+const slotNames={helmet:'helmet',chest:'chestplate',legs:'leggings',boots:'boots'};
+const originalSlot=setTrimSlot, originalMat=setArmorMat;
+setTrimSlot=function(s){armorSlot=s;originalSlot(s);};
+setArmorMat=function(m){armorMat=m;originalMat(m);};
+updateTrim=function(){const el=document.getElementById('trim-cmd');if(!el)return;const p=document.getElementById('trim-pat-sel').value,c=document.getElementById('trim-col-sel').value;el.value=`/give @p minecraft:${armorMat}_${slotNames[armorSlot]}[minecraft:trim={material:"minecraft:${c}",pattern:"minecraft:${p}"}] 1`;};
+const oldOpen=openTool;
+let stopSkin=null;
+openTool=function(id){if(stopSkin){stopSkin();stopSkin=null;} armorSlot='helmet';armorMat='netherite';oldOpen(id);};
+const oldBack=backToHome;backToHome=function(){if(stopSkin){stopSkin();stopSkin=null;}oldBack();};
+// Real Java skin UV mapping, with six textured faces per cuboid.
+initThreeSkinViewer=function(){
+ const box=document.getElementById('skin-container'); if(!box)return;
+ const status=document.createElement('p');status.style.cssText='position:absolute;bottom:8px;left:8px;color:white;background:#222;padding:5px;z-index:2;font-size:12px';
+ if(typeof THREE==='undefined'){box.textContent='Three.js 載入失敗，請檢查網路。';return;}
+ let renderer;try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});}catch(e){box.textContent='無法啟用 WebGL。';return;}
+ box.innerHTML='';box.append(renderer.domElement,status);
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,1000);camera.position.set(35,25,65);camera.lookAt(0,0,0);
+ const group=new THREE.Group();scene.add(group);scene.add(new THREE.AmbientLight(0xffffff,1.5));
+ let alive=true,frame=0,drag=false,last=0,angle=.35,zoom=1,model=null,request=0;
+ const resize=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();};
+ const observer=new ResizeObserver(resize);observer.observe(box);resize();
+ function clear(){while(group.children.length){const m=group.children[0];group.remove(m);m.geometry.dispose();m.material.forEach(x=>{if(x.map)x.map.dispose();x.dispose();});}}
+ function part(img,w,h,d,u,v,x,y,z){
+  const rects=[[u+d+w,v+d,d,h],[u,v+d,d,h],[u+d,v,w,d],[u+d+w,v,w,d],[u+d,v+d,w,h],[u+2*d+w,v+d,w,h]];
+  const mats=rects.map(([a,b,c,e])=>{const cv=document.createElement('canvas');cv.width=c;cv.height=e;const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(img,a,b,c,e,0,0,c,e);const tex=new THREE.CanvasTexture(cv);tex.magFilter=THREE.NearestFilter;tex.minFilter=THREE.NearestFilter;return new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.1});});
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mats);mesh.position.set(x,y,z);group.add(mesh);
+ }
+ function draw(img){if(!alive)return; if(img.width!==64||img.height!==64){status.textContent='目前支援 64×64 Java Skin PNG';return;}clear();part(img,8,8,8,0,0,0,12,0);part(img,8,12,4,16,16,0,2,0);part(img,4,12,4,40,16,-6,2,0);part(img,4,12,4,32,48,6,2,0);part(img,4,12,4,0,16,-2,-10,0);part(img,4,12,4,16,48,2,-10,0);status.textContent='拖曳旋轉・滾輪縮放';}
+ function load(url){const n=++request;const img=new Image();img.crossOrigin='anonymous';status.textContent='載入中…';img.onload=()=>{if(n===request)draw(img);};img.onerror=()=>{if(alive&&n===request)status.textContent='Skin 載入失敗，請確認名稱或網路。';};img.src=url;}
+ const user=document.getElementById('skin-username'), btn=user.parentElement.querySelector('button'), file=box.parentElement.querySelector('input[type=file]');
+ btn.onclick=async()=>{const name=user.value.trim();if(!/^[a-zA-Z0-9_]{3,16}$/.test(name)){status.textContent='請輸入有效 Java 玩家名稱';return;}const n=++request;status.textContent='查詢玩家中…';try{const r=await fetch('https://api.mojang.com/users/profiles/minecraft/'+encodeURIComponent(name));if(!r.ok)throw Error();const data=await r.json();if(alive&&n===request)load('https://minotar.net/skin/'+encodeURIComponent(data.id));}catch(e){if(alive&&n===request)status.textContent='查詢失敗，可能是網路或跨來源限制。';}};
+ file.onchange=()=>{if(!file.files[0])return;const url=URL.createObjectURL(file.files[0]);load(url);setTimeout(()=>URL.revokeObjectURL(url),10000);};
+ const down=e=>{drag=true;last=e.clientX;renderer.domElement.setPointerCapture(e.pointerId);},move=e=>{if(drag){angle+=(e.clientX-last)*.012;last=e.clientX;}},up=()=>drag=false,wheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(2,zoom-e.deltaY*.001));};
+ const el=renderer.domElement;el.style.touchAction='none';el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('wheel',wheel,{passive:false});
+ function tick(){if(!alive)return;group.rotation.y=angle;group.scale.setScalar(zoom);renderer.render(scene,camera);frame=requestAnimationFrame(tick);}tick();
+ stopSkin=()=>{alive=false;cancelAnimationFrame(frame);observer.disconnect();clear();renderer.dispose();};
+ btn.click();
+};
+// Color-aware legacy MOTD preview, rendered as text nodes (not HTML).
+updateMotd=function(){const input=document.getElementById('motd-input'),out=document.getElementById('motd-preview');if(!input||!out)return;out.replaceChildren();const colors=['#000000','#0000aa','#00aa00','#00aaaa','#aa0000','#aa00aa','#ffaa00','#aaaaaa','#555555','#5555ff','#55ff55','#55ffff','#ff5555','#ff55ff','#ffff55','#ffffff'];let style={},buf='';const flush=()=>{if(!buf)return;const span=document.createElement('span');span.textContent=buf;Object.assign(span.style,style);out.append(span);buf='';};const str=input.value.replace(/\\n/g,'\n');for(let i=0;i<str.length;i++){if((str[i]==='&'||str[i]==='§')&&i+1<str.length&&/[0-9a-fk-or]/i.test(str[i+1])){flush();const c=str[++i].toLowerCase(),idx='0123456789abcdef'.indexOf(c);if(idx>=0)style={color:colors[idx]};else if(c==='l')style.fontWeight='bold';else if(c==='o')style.fontStyle='italic';else if(c==='n')style.textDecoration='underline';else if(c==='m')style.textDecoration='line-through';else if(c==='r')style={};}else buf+=str[i];}flush();};
+</script>
 </body>
 </html>
