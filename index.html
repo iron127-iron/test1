@@ -37,7 +37,7 @@
             </div>
             <div>
                 <span class="text-lg font-black tracking-wider text-white pixel-font">CRAFTMASTER</span>
-                <span class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full ml-2 font-mono">ALL-IN-ONE v1.2</span>
+                <span class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full ml-2 font-mono">ALL-IN-ONE v1.3</span>
             </div>
         </div>
         <div class="flex items-center space-x-3">
@@ -61,7 +61,7 @@
             </div>
             <div class="max-w-2xl space-y-4 relative z-10">
                 <span class="bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs px-3 py-1 rounded-full font-mono font-bold">
-                    🚀 第四階段更新：已完整解鎖紅石訊號計算器與實用指令產生器
+                    🚀 盔甲紋飾設計器已升級為內嵌完整互動面板
                 </span>
                 <h1 class="text-3xl lg:text-5xl font-black text-white tracking-tight">
                     專為 Minecraft 玩家打造的 <span class="text-blue-500">All-in-One 工具箱</span>
@@ -71,10 +71,10 @@
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
                     <button onclick="openTool('trim')" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
-                        <i class="fas fa-tshirt"></i> 盔甲紋飾設計器
+                        <i class="fas fa-tshirt"></i> 體驗盔甲紋飾設計器
                     </button>
-                    <button onclick="openTool('redstone')" class="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-red-600/30 transition flex items-center gap-2">
-                        <i class="fas fa-bolt"></i> 紅石訊號計算器
+                    <button onclick="openTool('circle')" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-purple-600/30 transition flex items-center gap-2">
+                        <i class="fas fa-circle-notch"></i> 建築圓形產生器
                     </button>
                 </div>
             </div>
@@ -242,6 +242,58 @@
             renderTools(filtered);
         }
 
+        // 盔甲紋飾設計器互動狀態
+        let trimState = {
+            slot: 'helmet',
+            material: 'gold',
+            pattern: 'rib',
+            armorMat: 'netherite',
+            skin: 'thick'
+        };
+
+        const trimMaterials = [
+            { id: 'netherite', name: '下界合金', color: '#363438' },
+            { id: 'diamond', name: '鑽石', color: '#32cd32' },
+            { id: 'gold', name: '黃金', color: '#ffd700' },
+            { id: 'iron', name: '鐵', color: '#dcdcdc' },
+            { id: 'emerald', name: '綠寶石', color: '#00fa9a' },
+            { id: 'redstone', name: '紅石', color: '#ff0000' },
+            { id: 'lapis', name: '青金石', color: '#1e90ff' },
+            { id: 'amethyst', name: '紫水晶', color: '#9370db' },
+            { id: 'quartz', name: '石英', color: '#fffaf0' },
+            { id: 'copper', name: '銅', color: '#b87333' }
+        ];
+
+        const trimPatterns = [
+            { id: 'rib', name: '肋骨 (Rib)' },
+            { id: 'sentry', name: '哨兵 (Sentry)' },
+            { id: 'vex', name: '威克斯 (Vex)' },
+            { id: 'wild', name: '荒野 (Wild)' },
+            { id: 'coast', name: '海岸 (Coast)' },
+            { id: 'dune', name: '沙丘 (Dune)' },
+            { id: 'eye', name: '之眼 (Eye)' },
+            { id: 'inexorable', name: '無情 (Inexorable)' },
+            { id: 'raiser', name: '升騰 (Raiser)' },
+            { id: 'shaper', name: '塑形 (Shaper)' },
+            { id: 'host', name: '宿主 (Host)' },
+            { id: 'silence', name: '沉寂 (Silence)' },
+            { id: 'tide', name: '潮汐 (Tide)' },
+            { id: 'snout', name: '豬鼻 (Snout)' },
+            { id: 'wayfinder', name: '尋路 (Wayfinder)' },
+            { id: 'flow', name: '流動 (Flow)' },
+            { id: 'bolt', name: '雷霆 (Bolt)' },
+            { id: 'spire', name: '尖塔 (Spire)' }
+        ];
+
+        const armorMats = [
+            { id: 'netherite', name: '下界合金', prefix: 'netherite' },
+            { id: 'diamond', name: '鑽石', prefix: 'diamond' },
+            { id: 'iron', name: '鐵', prefix: 'iron' },
+            { id: 'gold', name: '黃金', prefix: 'golden' },
+            { id: 'chainmail', name: '鎖鍊', prefix: 'chainmail' },
+            { id: 'leather', name: '皮革', prefix: 'leather' }
+        ];
+
         function openTool(id) {
             document.getElementById('hero-banner').classList.add('hidden');
             document.getElementById('category-tabs').classList.add('hidden');
@@ -257,15 +309,84 @@
             
             if (id === 'trim') {
                 content.innerHTML = `
-                    <div class="space-y-4">
-                        <h2 class="text-lg font-bold text-pink-400 border-b border-[#2d2d2d] pb-2"><i class="fas fa-tshirt mr-2"></i>盔甲紋飾設計器 (Minetrim 完整互動版)</h2>
-                        <p class="text-xs text-gray-400">在此可自由配置 4 個部位的材質、18種紋飾與 10 種礦物配色，並即時生成複合指令。</p>
-                        <div class="p-4 bg-[#141414] rounded-xl border border-[#2d2d2d] text-center text-xs text-gray-400">
-                            <p>⚠️ 盔甲紋飾設計器已整合於首頁工具卡片中。</p>
-                            <p class="mt-2">請直接在瀏覽器中開啟 <a href="file:///sdcard/Download/DSH-Go/minecraft-tools/index.html" class="text-blue-400 underline">index.html</a> 以體驗完整功能。</p>
+                    <div class="space-y-6">
+                        <div class="border-b border-[#2d2d2d] pb-2">
+                            <h2 class="text-lg font-bold text-pink-400"><i class="fas fa-tshirt mr-2"></i>盔甲紋飾設計器 (Minetrim 完整互動版)</h2>
+                            <p class="text-xs text-gray-400 mt-1">自由搭配 18 種紋飾、10 種礦物配色與 6 種裝備材質，即時預覽並複製遊戲內 /give 指令。</p>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <!-- 左側預覽與指令 -->
+                            <div class="lg:col-span-5 bg-[#141414] border border-[#2d2d2d] rounded-xl p-6 flex flex-col items-center justify-between space-y-4">
+                                <div class="flex gap-2 w-full justify-center">
+                                    <button onclick="setTrimSkin('thick')" id="trim-skin-steve" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">Steve (標準)</button>
+                                    <button onclick="setTrimSkin('slim')" id="trim-skin-alex" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#27272a] text-gray-300 transition">Alex (纖細)</button>
+                                </div>
+                                <div id="trim-preview-box" class="relative w-48 h-80 bg-[#1c1c1e] rounded-xl border border-[#333] flex flex-col items-center justify-center p-4 shadow-inner">
+                                    <div class="absolute inset-0 flex items-center justify-center opacity-40">
+                                        <i class="fas fa-user text-8xl text-gray-600" id="skin-icon"></i>
+                                    </div>
+                                    <!-- 裝備圖示層 -->
+                                    <div class="relative z-10 flex flex-col items-center space-y-2">
+                                        <div class="text-center">
+                                            <div class="text-[10px] text-gray-400 uppercase font-mono">頭盔</div>
+                                            <div id="prev-helmet" class="w-12 h-12 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-lg font-bold text-yellow-400 shadow">🪖</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-[10px] text-gray-400 uppercase font-mono">胸甲</div>
+                                            <div id="prev-chest" class="w-16 h-14 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-xl font-bold text-yellow-400 shadow">🧥</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-[10px] text-gray-400 uppercase font-mono">護腿</div>
+                                            <div id="prev-legs" class="w-14 h-12 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-lg font-bold text-yellow-400 shadow">👖</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-[10px] text-gray-400 uppercase font-mono">靴子</div>
+                                            <div id="prev-boots" class="w-12 h-10 bg-[#27272a] border border-[#444] rounded flex items-center justify-center text-base font-bold text-yellow-400 shadow">👢</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full space-y-2">
+                                    <label class="block text-xs font-bold text-gray-400">目前部位指令 (/give)</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="trim-cmd" readonly class="w-full bg-[#101010] border border-[#333] p-2 text-xs font-mono rounded text-green-400 select-all">
+                                        <button onclick="copyTrimCmd()" class="px-4 bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold rounded">複製</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 右側設定面板 -->
+                            <div class="lg:col-span-7 space-y-4">
+                                <div class="grid grid-cols-4 gap-2">
+                                    <button onclick="setTrimSlot('helmet')" id="tslot-helmet" class="p-2.5 rounded-xl border border-pink-500 bg-pink-600/20 text-white text-xs font-bold text-center transition">頭盔 (Helmet)</button>
+                                    <button onclick="setTrimSlot('chest')" id="tslot-chest" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition">胸甲 (Chest)</button>
+                                    <button onclick="setTrimSlot('legs')" id="tslot-legs" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition">護腿 (Leggings)</button>
+                                    <button onclick="setTrimSlot('boots')" id="tslot-boots" class="p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition">靴子 (Boots)</button>
+                                </div>
+
+                                <div class="bg-[#141414] border border-[#2d2d2d] rounded-xl p-5 space-y-5">
+                                    <!-- 裝備材質 -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-300 mb-2">1. 選擇裝備材質 (Armor Material)</label>
+                                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="armor-mat-container"></div>
+                                    </div>
+
+                                    <!-- 紋飾種類 -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-300 mb-2">2. 選擇紋飾樣式 (Trim Pattern - 18種)</label>
+                                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1" id="pattern-container"></div>
+                                    </div>
+
+                                    <!-- 礦物配色 -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-300 mb-2">3. 選擇鍛造礦物配色 (Trim Material - 10種)</label>
+                                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="mineral-container"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `;
+                renderTrimUI();
             } else if (id === 'coords') {
                 content.innerHTML = `
                     <div class="space-y-6 max-w-2xl mx-auto py-4">
@@ -419,6 +540,141 @@
             }
         }
 
+        // 渲染盔甲紋飾設計器 UI
+        function renderTrimUI() {
+            // 1. 渲染裝備材質
+            let matHtml = armorMats.map(m => `
+                <button onclick="setArmorMat('${m.id}')" id="amat-${m.id}" class="p-2 rounded-xl border text-xs font-bold text-center transition ${trimState.armorMat === m.id ? 'border-pink-500 bg-pink-600/20 text-white' : 'border-[#333] bg-[#1c1c1e] text-gray-400 hover:text-white'}">
+                    ${m.name}
+                </button>
+            `).join('');
+            document.getElementById('armor-mat-container').innerHTML = matHtml;
+
+            // 2. 渲染紋飾
+            let patHtml = trimPatterns.map(p => `
+                <button onclick="setTrimPattern('${p.id}')" id="apattern-${p.id}" class="p-2 rounded-xl border text-xs font-bold text-left transition truncate px-3 ${trimState.pattern === p.id ? 'border-pink-500 bg-pink-600/20 text-white' : 'border-[#333] bg-[#1c1c1e] text-gray-400 hover:text-white'}">
+                    ${p.name}
+                </button>
+            `).join('');
+            document.getElementById('pattern-container').innerHTML = patHtml;
+
+            // 3. 渲染礦物配色
+            let minHtml = trimMaterials.map(mi => `
+                <button onclick="setTrimMineral('${mi.id}')" id="amineral-${mi.id}" class="p-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition ${trimState.material === mi.id ? 'border-pink-500 bg-pink-600/20 text-white' : 'border-[#333] bg-[#1c1c1e] text-gray-400 hover:text-white'}">
+                    <span class="w-3 h-3 rounded-full border border-black" style="background-color: ${mi.color};"></span>
+                    <span class="truncate">${mi.name}</span>
+                </button>
+            `).join('');
+            document.getElementById('mineral-container').innerHTML = minHtml;
+
+            updateTrimPreview();
+        }
+
+        function setTrimSlot(slot) {
+            trimState.slot = slot;
+            ['helmet', 'chest', 'legs', 'boots'].forEach(s => {
+                let btn = document.getElementById(`tslot-${s}`);
+                if (s === slot) {
+                    btn.className = "p-2.5 rounded-xl border border-pink-500 bg-pink-600/20 text-white text-xs font-bold text-center transition";
+                } else {
+                    btn.className = "p-2.5 rounded-xl border border-[#333] bg-[#141414] text-gray-400 text-xs font-bold text-center transition";
+                }
+            });
+            updateTrimPreview();
+        }
+
+        function setArmorMat(mat) {
+            trimState.armorMat = mat;
+            armorMats.forEach(m => {
+                let btn = document.getElementById(`amat-${m.id}`);
+                if (m.id === mat) {
+                    btn.className = "p-2 rounded-xl border border-pink-500 bg-pink-600/20 text-xs font-bold text-center text-white transition";
+                } else {
+                    btn.className = "p-2 rounded-xl border border-[#333] bg-[#1c1c1e] text-xs font-bold text-center text-gray-400 hover:text-white transition";
+                }
+            });
+            updateTrimPreview();
+        }
+
+        function setTrimPattern(pat) {
+            trimState.pattern = pat;
+            trimPatterns.forEach(p => {
+                let btn = document.getElementById(`apattern-${p.id}`);
+                if (p.id === pat) {
+                    btn.className = "p-2 rounded-xl border border-pink-500 bg-pink-600/20 text-xs font-bold text-left text-white transition truncate px-3";
+                } else {
+                    btn.className = "p-2 rounded-xl border border-[#333] bg-[#1c1c1e] text-xs font-bold text-left text-gray-400 hover:text-white transition truncate px-3";
+                }
+            });
+            updateTrimPreview();
+        }
+
+        function setTrimMineral(mat) {
+            trimState.material = mat;
+            trimMaterials.forEach(mi => {
+                let btn = document.getElementById(`amineral-${mi.id}`);
+                if (mi.id === mat) {
+                    btn.className = "p-2 rounded-xl border border-pink-500 bg-pink-600/20 text-xs font-bold flex items-center gap-2 text-white transition";
+                } else {
+                    btn.className = "p-2 rounded-xl border border-[#333] bg-[#1c1c1e] text-xs font-bold flex items-center gap-2 text-gray-400 hover:text-white transition";
+                }
+            });
+            updateTrimPreview();
+        }
+
+        function setTrimSkin(skin) {
+            trimState.skin = skin;
+            let steveBtn = document.getElementById('trim-skin-steve');
+            let alexBtn = document.getElementById('trim-skin-alex');
+            if (skin === 'thick') {
+                steveBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
+                alexBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-[#27272a] text-gray-300 transition";
+            } else {
+                alexBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
+                steveBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold bg-[#27272a] text-gray-300 transition";
+            }
+        }
+
+        function updateTrimPreview() {
+            let matObj = armorMats.find(m => m.id === trimState.armorMat) || armorMats[0];
+            let patternObj = trimPatterns.find(p => p.id === trimState.pattern) || trimPatterns[0];
+            let mineralObj = trimMaterials.find(mi => mi.id === trimState.material) || trimMaterials[0];
+
+            let slotNames = { helmet: '頭盔', chest: '胸甲', legs: '護腿', boots: '靴子' };
+            let slotIds = { helmet: 'helmet', chest: 'chestplate', legs: 'leggings', boots: 'boots' };
+
+            let fullItemId = `${matObj.prefix}_${slotIds[trimState.slot]}`;
+            
+            // 更新各部位預覽圖示
+            let icons = { helmet: '🪖', chest: '🧥', legs: '👖', boots: '👢' };
+            ['helmet', 'chest', 'legs', 'boots'].forEach(s => {
+                let el = document.getElementById(`prev-${s}`);
+                if (el) {
+                    if (s === trimState.slot) {
+                        el.style.borderColor = mineralObj.color;
+                        el.style.background = '#25252b';
+                    } else {
+                        el.style.borderColor = '#444';
+                        el.style.background = '#27272a';
+                    }
+                }
+            });
+
+            // 產生指令
+            let cmd = `/give @p ${fullItemId}{Trim:{material:${trimState.material},pattern:${trimState.pattern}}}`;
+            let cmdInput = document.getElementById('trim-cmd');
+            if (cmdInput) cmdInput.value = cmd;
+        }
+
+        function copyTrimCmd() {
+            let box = document.getElementById('trim-cmd');
+            if (box) {
+                box.select();
+                document.execCommand('copy');
+                alert('盔甲紋飾 /give 指令已複製到剪貼板！');
+            }
+        }
+
         function backToHome() {
             document.getElementById('hero-banner').classList.remove('hidden');
             document.getElementById('category-tabs').classList.remove('hidden');
@@ -508,7 +764,7 @@
         function updateCommand() {
             let type = document.getElementById('cmd-type').value;
             let target = document.getElementById('cmd-target').value || '@p';
-            let item = document.getElementById('cmd-item').value || 'diamond';
+            let item = document.getElementById('cmd-item').value || 'diamond_sword';
             let count = document.getElementById('cmd-count').value || '1';
             let cmd = `/give ${target} ${item} ${count}`;
             document.getElementById('cmd-result').value = cmd;
